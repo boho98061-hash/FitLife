@@ -1,0 +1,1839 @@
+<!doctype html>
+<html lang="uz" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FitLife — Fitnes zal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              neon: { DEFAULT: "#c6ff3d", dark: "#a8e12a" },
+              ink: {
+                DEFAULT: "#0a0d10",
+                card: "#12161b",
+                line: "#232a31",
+                soft: "#9aa4ad",
+              },
+            },
+            fontFamily: {
+              head: ["Manrope", "sans-serif"],
+              body: ["Inter", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      h1,
+      h2,
+      h3,
+      .font-head {
+        font-family: "Manrope", sans-serif;
+        letter-spacing: -0.02em;
+      }
+      .page {
+        display: none;
+      }
+      .page.active {
+        display: block;
+        animation: fade 0.35s ease;
+      }
+      @keyframes fade {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .card-hover {
+        transition:
+          border-color 0.25s,
+          transform 0.25s;
+      }
+      .card-hover:hover {
+        border-color: rgba(198, 255, 61, 0.55);
+        transform: translateY(-3px);
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: #c6ff3d;
+      }
+      input,
+      select,
+      textarea {
+        color-scheme: dark;
+      }
+      .acc-body {
+        display: none;
+      }
+      .acc.open .acc-body {
+        display: block;
+      }
+      .acc.open {
+        background: rgba(198, 255, 61, 0.06);
+      }
+      .acc.open .acc-head {
+        color: #c6ff3d;
+      }
+      .acc.open .chev {
+        transform: rotate(180deg);
+      }
+      #classModal.open {
+        display: flex;
+      }
+      #classModal.open .modal-box {
+        animation: modalIn 0.25s ease-out;
+      }
+      #classModal.open #cmBackdrop {
+        animation: fadeIn 0.25s ease-out;
+      }
+      @keyframes modalIn {
+        from {
+          opacity: 0;
+          transform: translateY(16px) scale(0.97);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-ink text-white antialiased">
+    <!-- NAVBAR -->
+    <header
+      class="fixed top-0 inset-x-0 z-40 bg-ink/85 backdrop-blur border-b border-ink-line"
+    >
+      <nav
+        class="max-w-6xl mx-auto px-5 h-[68px] flex items-center justify-between"
+      >
+        <a
+          href="#bosh"
+          class="flex items-center gap-1.5 font-head font-extrabold text-xl"
+        >
+          <svg
+            class="w-5 h-5 text-neon"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+          >
+            <path d="M13 2 4 14h6l-1 8 9-12h-6z" /></svg
+          >FitLife
+        </a>
+        <ul
+          class="hidden md:flex items-center gap-1 text-[13px] font-semibold text-ink-soft"
+          id="navLinks"
+        >
+          <li>
+            <a
+              data-nav="bosh"
+              href="#bosh"
+              class="px-3 py-1.5 rounded-lg hover:text-white transition"
+              >Bosh sahifa</a
+            >
+          </li>
+          <li>
+            <a
+              data-nav="mashgulotlar"
+              href="#mashgulotlar"
+              class="px-3 py-1.5 rounded-lg hover:text-white transition"
+              >Mashg'ulotlar</a
+            >
+          </li>
+          <li>
+            <a
+              data-nav="murabbiylar"
+              href="#murabbiylar"
+              class="px-3 py-1.5 rounded-lg hover:text-white transition"
+              >Murabbiylar</a
+            >
+          </li>
+          <li>
+            <a
+              data-nav="ovqatlanish"
+              href="#ovqatlanish"
+              class="px-3 py-1.5 rounded-lg hover:text-white transition"
+              >Ovqatlanish</a
+            >
+          </li>
+          <li>
+            <a
+              data-nav="haqida"
+              href="#haqida"
+              class="px-3 py-1.5 rounded-lg hover:text-white transition"
+              >Biz haqimizda</a
+            >
+          </li>
+        </ul>
+        <div class="flex items-center gap-2">
+          <a
+            href="#royxat"
+            class="inline-flex items-center gap-1.5 bg-neon hover:bg-neon-dark transition text-black font-bold text-[13px] px-4 py-2.5 rounded-xl"
+            >A'zo bo'lish <span>↗</span></a
+          >
+          <button id="menuBtn" class="md:hidden p-2" aria-label="Menyu">
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+      <div
+        id="mobileMenu"
+        class="hidden md:hidden border-t border-ink-line bg-ink px-5 py-3 space-y-1 text-sm font-semibold text-ink-soft"
+      >
+        <a data-nav="bosh" href="#bosh" class="block py-2">Bosh sahifa</a>
+        <a data-nav="mashgulotlar" href="#mashgulotlar" class="block py-2"
+          >Mashg'ulotlar</a
+        >
+        <a data-nav="murabbiylar" href="#murabbiylar" class="block py-2"
+          >Murabbiylar</a
+        >
+        <a data-nav="ovqatlanish" href="#ovqatlanish" class="block py-2"
+          >Ovqatlanish</a
+        >
+        <a data-nav="haqida" href="#haqida" class="block py-2">Biz haqimizda</a>
+      </div>
+    </header>
+
+    <main class="pt-[68px]">
+      <!-- ============ BOSH SAHIFA ============ -->
+      <section id="page-bosh" class="page">
+        <div
+          class="max-w-6xl mx-auto px-5 pt-16 pb-10 grid lg:grid-cols-2 gap-10 items-center"
+        >
+          <div>
+            <p class="eyebrow flex items-center gap-2">
+              <span>⚡</span> Yangi kuch. Yangi siz.
+            </p>
+            <h1
+              class="mt-5 text-5xl sm:text-6xl lg:text-[68px] font-extrabold leading-[1.02]"
+            >
+              Bugun boshlang.
+              <span class="text-neon">Ertaga kuchliroq</span> bo'ling.
+            </h1>
+            <p class="mt-6 text-ink-soft max-w-md leading-relaxed">
+              FitLife bilan maqsadlaringizga erishing, kuchingizni oshiring va
+              sog'lom hayot tarzini shakllantiring.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#mashgulotlar"
+                class="bg-neon hover:bg-neon-dark transition text-black font-bold text-sm px-6 py-3.5 rounded-xl"
+                >Mashg'ulotlarni ko'rish →</a
+              >
+              <a
+                href="#royxat"
+                class="border border-white/60 hover:bg-white/10 transition font-bold text-sm px-6 py-3.5 rounded-xl"
+                >Biz bilan bog'lanish</a
+              >
+            </div>
+            <div class="mt-10 flex items-center gap-3">
+              <div class="flex -space-x-2">
+                <span
+                  class="w-8 h-8 rounded-full bg-ink-card border-2 border-ink grid place-items-center text-[11px] font-bold"
+                  >A</span
+                >
+                <span
+                  class="w-8 h-8 rounded-full bg-ink-card border-2 border-ink grid place-items-center text-[11px] font-bold"
+                  >M</span
+                >
+                <span
+                  class="w-8 h-8 rounded-full bg-ink-card border-2 border-ink grid place-items-center text-[11px] font-bold"
+                  >S</span
+                >
+              </div>
+              <p class="text-xs leading-tight">
+                <b class="text-white">1 200+ a'zo</b><br /><span
+                  class="text-ink-soft"
+                  >allaqachon harakatda</span
+                >
+              </p>
+            </div>
+          </div>
+          <div class="relative">
+            <div
+              class="rounded-3xl overflow-hidden border border-ink-line aspect-[4/4.6] bg-ink-card"
+            >
+              <img
+                data-img="hero"
+                alt="FitLife zali"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div
+              class="absolute -top-3 -right-3 sm:top-5 sm:right-5 w-[84px] h-[84px] rounded-full bg-neon text-black grid place-items-center text-center shadow-xl"
+            >
+              <div>
+                <p class="font-head font-extrabold text-xl leading-none">95%</p>
+                <p class="text-[9px] font-semibold mt-1">mamnunlik</p>
+              </div>
+            </div>
+            <div
+              class="absolute bottom-5 left-5 flex items-center gap-3 bg-ink/85 backdrop-blur border border-ink-line rounded-xl px-4 py-3"
+            >
+              <svg
+                class="w-5 h-5 text-neon"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3 17l6-6 4 4 8-8M15 7h6v6"
+                />
+              </svg>
+              <p class="text-xs leading-tight">
+                <b class="font-head text-sm">Har kuni 1%</b><br /><span
+                  class="text-ink-soft"
+                  >yaxshiroq bo'ling</span
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Statistika -->
+        <div
+          class="max-w-6xl mx-auto px-5 grid grid-cols-2 lg:grid-cols-4 gap-4"
+        >
+          <div
+            class="bg-ink-card border border-ink-line rounded-2xl p-5 flex items-center gap-4"
+          >
+            <span class="text-neon text-xl">👥</span>
+            <div>
+              <p class="font-head font-extrabold text-xl leading-none">
+                1 200+
+              </p>
+              <p class="text-[11px] text-ink-soft mt-1">Faol a'zolar</p>
+            </div>
+          </div>
+          <div
+            class="bg-ink-card border border-ink-line rounded-2xl p-5 flex items-center gap-4"
+          >
+            <span class="text-neon text-xl">🏅</span>
+            <div>
+              <p class="font-head font-extrabold text-xl leading-none">25+</p>
+              <p class="text-[11px] text-ink-soft mt-1">
+                Professional murabbiylar
+              </p>
+            </div>
+          </div>
+          <div
+            class="bg-ink-card border border-ink-line rounded-2xl p-5 flex items-center gap-4"
+          >
+            <span class="text-neon text-xl">📈</span>
+            <div>
+              <p class="font-head font-extrabold text-xl leading-none">40+</p>
+              <p class="text-[11px] text-ink-soft mt-1">
+                Mashg'ulot dasturlari
+              </p>
+            </div>
+          </div>
+          <div
+            class="bg-ink-card border border-ink-line rounded-2xl p-5 flex items-center gap-4"
+          >
+            <span class="text-neon text-xl">💚</span>
+            <div>
+              <p class="font-head font-extrabold text-xl leading-none">95%</p>
+              <p class="text-[11px] text-ink-soft mt-1">Mijozlar mamnunligi</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Yo'nalishlar -->
+        <div class="max-w-6xl mx-auto px-5 pt-24">
+          <p class="eyebrow">Yo'nalishlar</p>
+          <h2
+            class="mt-3 text-4xl sm:text-5xl font-extrabold leading-tight max-w-md"
+          >
+            O'zingizga mos harakatni tanlang
+          </h2>
+          <p class="mt-3 text-sm text-ink-soft">
+            Har bir maqsad uchun ilmiy yondashuvga asoslangan dasturlar.
+          </p>
+          <div
+            id="homeCards"
+            class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4"
+          ></div>
+        </div>
+
+        <!-- Nega aynan biz -->
+        <div
+          class="max-w-6xl mx-auto px-5 pt-28 pb-24 grid lg:grid-cols-2 gap-10 items-center"
+        >
+          <div>
+            <p class="eyebrow">Nega aynan biz?</p>
+            <h2 class="mt-3 text-4xl sm:text-5xl font-extrabold leading-tight">
+              Natija tasodif emas — bu tizim
+            </h2>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div
+              class="bg-ink-card border border-ink-line rounded-2xl p-5 card-hover"
+            >
+              <span class="text-neon">🎯</span>
+              <h3 class="mt-3 font-head font-bold text-sm">
+                Shaxsiy mashg'ulot rejasi
+              </h3>
+              <p class="mt-1.5 text-xs text-ink-soft leading-relaxed">
+                O'lchanadigan maqsad va doimiy qo'llab-quvvatlash.
+              </p>
+            </div>
+            <div
+              class="bg-ink-card border border-ink-line rounded-2xl p-5 card-hover"
+            >
+              <span class="text-neon">✔</span>
+              <h3 class="mt-3 font-head font-bold text-sm">
+                Tajribali murabbiylar
+              </h3>
+              <p class="mt-1.5 text-xs text-ink-soft leading-relaxed">
+                O'z sohasining mutaxassislari har qadamda yoningizda.
+              </p>
+            </div>
+            <div
+              class="bg-ink-card border border-ink-line rounded-2xl p-5 card-hover"
+            >
+              <span class="text-neon">🏋️</span>
+              <h3 class="mt-3 font-head font-bold text-sm">
+                Zamonaviy uskunalar
+              </h3>
+              <p class="mt-1.5 text-xs text-ink-soft leading-relaxed">
+                Xavfsiz va sifatli jihozlar, har doim toza va tartibli zal.
+              </p>
+            </div>
+            <div
+              class="bg-ink-card border border-ink-line rounded-2xl p-5 card-hover"
+            >
+              <span class="text-neon">🕒</span>
+              <h3 class="mt-3 font-head font-bold text-sm">Qulay jadval</h3>
+              <p class="mt-1.5 text-xs text-ink-soft leading-relaxed">
+                Har kuni 06:00 dan 23:00 gacha, o'zingizga qulay vaqtda.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ MASHG'ULOTLAR ============ -->
+      <section id="page-mashgulotlar" class="page">
+        <div class="max-w-6xl mx-auto px-5 pt-10">
+          <div
+            class="relative rounded-3xl overflow-hidden border border-ink-line min-h-[230px] flex items-center"
+          >
+            <img
+              data-img="c_funk"
+              alt=""
+              class="absolute inset-0 w-full h-full object-cover object-top"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-transparent"
+            ></div>
+            <div class="relative p-8 sm:p-10">
+              <p class="eyebrow">FitLife dasturlari</p>
+              <h1
+                class="mt-3 text-4xl sm:text-5xl font-extrabold leading-tight max-w-lg"
+              >
+                Maqsadingizga mos mashg'ulotni tanlang
+              </h1>
+              <p class="mt-3 text-sm text-ink-soft">
+                Kuch, harakat va muvozanat — barchasi bir joyda.
+              </p>
+            </div>
+          </div>
+          <div id="filters" class="mt-12 flex flex-wrap gap-2.5">
+            <button data-filter="all" class="fbtn">Barchasi</button>
+            <button data-filter="kuch" class="fbtn">Kuch</button>
+            <button data-filter="kardio" class="fbtn">Kardio</button>
+            <button data-filter="yoga" class="fbtn">Yoga</button>
+          </div>
+          <div
+            id="classGrid"
+            class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"
+          ></div>
+          <div
+            id="classModal"
+            class="fixed inset-0 z-[100] hidden items-center justify-center p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cm_title"
+          >
+            <div
+              id="cmBackdrop"
+              class="absolute inset-0 bg-black/75 backdrop-blur-sm"
+            ></div>
+
+            <div
+              class="modal-box relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-ink-card border border-ink-line rounded-2xl shadow-2xl"
+            >
+              <button
+                id="cmClose"
+                aria-label="Yopish"
+                class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/60 hover:bg-neon hover:text-black text-white text-lg leading-none transition"
+              >
+                ✕
+              </button>
+
+              <div class="aspect-[16/8] overflow-hidden">
+                <img id="cm_img" alt="" class="w-full h-full object-cover" />
+              </div>
+
+              <div class="p-6 md:p-8">
+                <div class="flex items-center gap-3">
+                  <span
+                    id="cm_lvl"
+                    class="bg-neon text-black text-[10px] font-bold px-2 py-0.5 rounded"
+                  ></span>
+                  <span id="cm_min" class="text-[11px] text-ink-soft"></span>
+                </div>
+
+                <h3
+                  id="cm_title"
+                  class="mt-3 font-head font-extrabold text-2xl md:text-3xl"
+                ></h3>
+                <p
+                  id="cm_desc"
+                  class="mt-3 text-sm text-white/75 leading-relaxed"
+                ></p>
+
+                <div class="mt-6 grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <h4
+                      class="text-[11px] font-bold tracking-[.1em] uppercase text-neon"
+                    >
+                      Foydalari
+                    </h4>
+                    <ul
+                      id="cm_benefits"
+                      class="mt-3 space-y-2 text-xs text-white/80"
+                    ></ul>
+                  </div>
+                  <div class="space-y-4">
+                    <div>
+                      <h4
+                        class="text-[11px] font-bold tracking-[.1em] uppercase text-neon"
+                      >
+                        Jadval
+                      </h4>
+                      <p
+                        id="cm_schedule"
+                        class="mt-2 text-xs text-white/80"
+                      ></p>
+                    </div>
+                    <div>
+                      <h4
+                        class="text-[11px] font-bold tracking-[.1em] uppercase text-neon"
+                      >
+                        Murabbiy
+                      </h4>
+                      <p id="cm_trainer" class="mt-2 text-xs text-white/80"></p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-8 flex flex-col sm:flex-row gap-3">
+                  <button
+                    id="cm_join"
+                    data-join
+                    data-type=""
+                    class="flex-1 bg-neon text-black hover:bg-neon-dark transition font-bold text-sm py-3 rounded-xl"
+                  >
+                    Ro'yxatdan o'tish
+                  </button>
+                  <button
+                    id="cmCancel"
+                    class="flex-1 border border-ink-line hover:border-neon/70 transition text-sm font-bold py-3 rounded-xl"
+                  >
+                    Yopish
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="max-w-6xl mx-auto px-5 py-24">
+          <div
+            class="relative overflow-hidden rounded-3xl bg-neon text-black p-8 sm:p-10 flex flex-wrap items-center justify-between gap-6"
+          >
+            <span
+              class="absolute -top-10 right-[20%] w-44 h-44 rounded-full border-[18px] border-black/5"
+            ></span>
+            <div class="relative">
+              <p
+                class="text-[10px] font-bold tracking-[.14em] uppercase opacity-70"
+              >
+                Boshlashga tayyormisiz?
+              </p>
+              <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold">
+                Yangi hayotingizni bugun boshlang!
+              </h2>
+            </div>
+            <a
+              href="#royxat"
+              class="relative bg-white hover:bg-white/90 transition font-bold text-sm px-5 py-3 rounded-xl"
+              >Hoziroq a'zo bo'ling ↗</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ MURABBIYLAR ============ -->
+      <section id="page-murabbiylar" class="page">
+        <div class="max-w-6xl mx-auto px-5 pt-10">
+          <div
+            class="relative rounded-3xl overflow-hidden border border-ink-line min-h-[230px] flex items-center"
+          >
+            <img
+              data-img="c_kardio"
+              alt=""
+              class="absolute inset-0 w-full h-full object-cover object-top"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-transparent"
+            ></div>
+            <div class="relative p-8 sm:p-10">
+              <p class="eyebrow">Bizning jamoa</p>
+              <h1
+                class="mt-3 text-4xl sm:text-5xl font-extrabold leading-tight max-w-lg"
+              >
+                Tajribali va ishonchli murabbiylar
+              </h1>
+              <p class="mt-3 text-sm text-ink-soft">
+                Har bir qadamda yoningizda bo'ladigan mutaxassislar.
+              </p>
+            </div>
+          </div>
+          <div
+            id="trainerGrid"
+            class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5"
+          ></div>
+        </div>
+        <div class="max-w-6xl mx-auto px-5 py-24">
+          <div
+            class="relative overflow-hidden rounded-3xl bg-neon text-black p-8 sm:p-10 flex flex-wrap items-center justify-between gap-6"
+          >
+            <span
+              class="absolute -top-10 right-[20%] w-44 h-44 rounded-full border-[18px] border-black/5"
+            ></span>
+            <div class="relative">
+              <p
+                class="text-[10px] font-bold tracking-[.14em] uppercase opacity-70"
+              >
+                Boshlashga tayyormisiz?
+              </p>
+              <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold">
+                O'zingizga mos murabbiyni tanlang
+              </h2>
+            </div>
+            <a
+              href="#royxat"
+              class="relative bg-white hover:bg-white/90 transition font-bold text-sm px-5 py-3 rounded-xl"
+              >Maslahat olish ↗</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ OVQATLANISH ============ -->
+      <section id="page-ovqatlanish" class="page">
+        <div class="max-w-6xl mx-auto px-5 pt-10">
+          <div
+            class="relative rounded-3xl overflow-hidden border border-ink-line min-h-[260px] flex items-center"
+          >
+            <img
+              data-img="f_2"
+              alt=""
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/20"
+            ></div>
+            <div class="relative p-8 sm:p-10">
+              <p class="eyebrow">Ovqatlanish</p>
+              <h1
+                class="mt-3 text-4xl sm:text-5xl font-extrabold leading-tight max-w-lg"
+              >
+                To'g'ri ovqatlanish — natijalarning asosi
+              </h1>
+              <p class="mt-3 text-sm text-ink-soft">
+                Tanangizga sifatli yoqilg'i bering, natijangizni tezlashtiring.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-5 pt-24">
+          <p class="eyebrow">Bir kunlik namuna</p>
+          <h2 class="mt-3 text-4xl font-extrabold">Oddiy, mazali va foydali</h2>
+          <div
+            id="mealGrid"
+            class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-5"
+          ></div>
+        </div>
+
+        <div
+          class="max-w-6xl mx-auto px-5 pt-28 pb-24 grid lg:grid-cols-2 gap-10 items-start"
+        >
+          <div>
+            <p class="eyebrow">Asosiy tamoyillar</p>
+            <h2 class="mt-3 text-4xl font-extrabold leading-tight">
+              Natijani oshiradigan odatlar
+            </h2>
+            <div
+              id="accordion"
+              class="mt-8 border border-ink-line rounded-2xl overflow-hidden divide-y divide-ink-line bg-ink-card"
+            >
+              <div class="acc open">
+                <button
+                  class="acc-head w-full flex items-center justify-between px-5 py-4 text-sm font-bold text-left"
+                >
+                  Makronutriyentlar
+                  <svg
+                    class="chev w-4 h-4 transition"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path stroke-linecap="round" d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+                <p
+                  class="acc-body px-5 pb-5 text-sm text-ink-soft leading-relaxed"
+                >
+                  Oqsil mushaklarni tiklaydi, murakkab uglevod quvvat beradi,
+                  foydali yog'lar gormonlar faoliyatini qo'llaydi.
+                </p>
+              </div>
+              <div class="acc">
+                <button
+                  class="acc-head w-full flex items-center justify-between px-5 py-4 text-sm font-bold text-left"
+                >
+                  Mashg'ulot atrofida ovqatlanish
+                  <svg
+                    class="chev w-4 h-4 transition"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path stroke-linecap="round" d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+                <p
+                  class="acc-body px-5 pb-5 text-sm text-ink-soft leading-relaxed"
+                >
+                  Mashg'ulotdan 1–2 soat oldin yengil uglevodli taom, keyin esa
+                  oqsilga boy ovqat tanovul qiling.
+                </p>
+              </div>
+              <div class="acc">
+                <button
+                  class="acc-head w-full flex items-center justify-between px-5 py-4 text-sm font-bold text-left"
+                >
+                  Suv ichish
+                  <svg
+                    class="chev w-4 h-4 transition"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path stroke-linecap="round" d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+                <p
+                  class="acc-body px-5 pb-5 text-sm text-ink-soft leading-relaxed"
+                >
+                  Kun davomida oz-ozdan suv iching. Mashg'ulot paytida va undan
+                  keyin suyuqlik miqdorini oshiring.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-ink-card border border-ink-line rounded-3xl p-7">
+            <p class="eyebrow">Oddiy kalkulyator</p>
+            <h3 class="mt-3 text-3xl font-extrabold leading-tight">
+              Kunlik suv iste'moli
+            </h3>
+            <p class="mt-3 text-sm text-ink-soft">
+              Vazningizni kiriting, taxminiy kunlik miqdorni bilib oling.
+            </p>
+            <div class="mt-5 flex">
+              <input
+                id="kg"
+                type="number"
+                min="20"
+                max="300"
+                placeholder="Masalan: 70"
+                class="flex-1 min-w-0 bg-ink border border-ink-line rounded-l-xl px-4 py-3 text-sm outline-none focus:border-neon"
+              />
+              <span
+                class="bg-ink border border-l-0 border-ink-line rounded-r-xl px-4 grid place-items-center text-sm text-ink-soft"
+                >kg</span
+              >
+            </div>
+            <button
+              id="calcBtn"
+              class="mt-3 w-full bg-neon hover:bg-neon-dark transition text-black font-bold text-sm py-3 rounded-xl"
+            >
+              Hisoblash
+            </button>
+            <div
+              id="calcRes"
+              class="hidden mt-4 rounded-xl border border-neon/40 bg-neon/10 p-4 text-sm"
+            ></div>
+            <p class="mt-3 text-[11px] text-ink-soft">
+              Bu umumiy tavsiya. Individual ehtiyojlar farq qilishi mumkin.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BIZ HAQIMIZDA ============ -->
+      <section id="page-haqida" class="page">
+        <div class="max-w-6xl mx-auto px-5 pt-10">
+          <div
+            class="relative rounded-3xl overflow-hidden border border-ink-line min-h-[260px] flex items-center"
+          >
+            <img
+              data-img="c_ozish"
+              alt=""
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/10"
+            ></div>
+            <div class="relative p-8 sm:p-10">
+              <p class="eyebrow">FitLife haqida</p>
+              <h1
+                class="mt-3 text-4xl sm:text-5xl font-extrabold leading-[1.05] max-w-xl"
+              >
+                Bu shunchaki sport emas, bu hayot tarzi
+              </h1>
+              <p class="mt-4 text-sm text-ink-soft max-w-md">
+                Biz insonlarni o'zining kuchliroq va sog'lomroq talqiniga
+                aylanishga ilhomlantiramiz.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="max-w-6xl mx-auto px-5 pt-24 grid lg:grid-cols-2 gap-10 items-center"
+        >
+          <div>
+            <p class="eyebrow">Bizning missiya</p>
+            <h2 class="mt-3 text-4xl sm:text-5xl font-extrabold leading-tight">
+              Harakatni yaxshi odatga aylantiramiz
+            </h2>
+            <p class="mt-4 text-sm text-ink-soft leading-relaxed max-w-md">
+              FitLife — professional yondashuv, samimiy muhit va o'lchanadigan
+              natijani birlashtirgan zamonaviy fitness hamjamiyati.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-ink-card border border-ink-line rounded-2xl p-5">
+              <p class="text-[11px] font-bold text-neon">01</p>
+              <p class="mt-3 text-sm font-bold">Individual yondashuv</p>
+            </div>
+            <div class="bg-ink-card border border-ink-line rounded-2xl p-5">
+              <p class="text-[11px] font-bold text-neon">02</p>
+              <p class="mt-3 text-sm font-bold">Zamonaviy dasturlar</p>
+            </div>
+            <div class="bg-ink-card border border-ink-line rounded-2xl p-5">
+              <p class="text-[11px] font-bold text-neon">03</p>
+              <p class="mt-3 text-sm font-bold">Professional murabbiylar</p>
+            </div>
+            <div class="bg-ink-card border border-ink-line rounded-2xl p-5">
+              <p class="text-[11px] font-bold text-neon">04</p>
+              <p class="mt-3 text-sm font-bold">Doimiy ko'mak</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tariflar -->
+        <div class="max-w-6xl mx-auto px-5 pt-28">
+          <p class="eyebrow">A'zolik tariflari</p>
+          <h2
+            class="mt-3 text-4xl sm:text-5xl font-extrabold leading-tight max-w-md"
+          >
+            Sizga mos imkoniyatni tanlang
+          </h2>
+          <p class="mt-3 text-sm text-ink-soft">
+            Barcha narxlar bir oylik va namuna sifatida ko'rsatilgan.
+          </p>
+          <div
+            id="planGrid"
+            class="mt-10 grid md:grid-cols-3 gap-5 items-center"
+          ></div>
+        </div>
+
+        <!-- Ro'yxatdan o'tish -->
+        <div
+          id="royxat"
+          class="max-w-6xl mx-auto px-5 pt-24 pb-24 scroll-mt-24"
+        >
+          <div
+            class="grid lg:grid-cols-[0.8fr_1.4fr] rounded-3xl overflow-hidden border border-ink-line bg-ink-card"
+          >
+            <div class="bg-neon text-black p-8 sm:p-10">
+              <p
+                class="text-[10px] font-bold tracking-[.14em] uppercase opacity-70"
+              >
+                Birinchi qadam
+              </p>
+              <h2 class="mt-3 text-4xl font-extrabold leading-tight">
+                Bugun ro'yxatdan o'ting
+              </h2>
+              <p class="mt-4 text-sm font-medium opacity-80">
+                Ma'lumotlaringizni qoldiring. Maslahatchimiz siz bilan
+                bog'lanadi.
+              </p>
+              <p class="mt-5 text-xs font-semibold flex items-center gap-2">
+                <span>🛡️</span> Ma'lumotlaringiz xavfsiz
+              </p>
+            </div>
+
+            <div class="p-6 sm:p-8">
+              <form id="joinForm" novalidate class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label
+                    class="block text-[11px] font-semibold mb-1.5"
+                    for="f_name"
+                    >Ism va familiya</label
+                  >
+                  <input
+                    id="f_name"
+                    type="text"
+                    autocomplete="name"
+                    class="field"
+                  />
+                  <p class="err">Ism va familiyangizni kiriting</p>
+                </div>
+                <div>
+                  <label
+                    class="block text-[11px] font-semibold mb-1.5"
+                    for="f_phone"
+                    >Telefon raqami</label
+                  >
+                  <input
+                    id="f_phone"
+                    type="tel"
+                    placeholder="+998"
+                    autocomplete="tel"
+                    class="field"
+                  />
+                  <p class="err">To'g'ri telefon raqam kiriting</p>
+                </div>
+                <div>
+                  <label
+                    class="block text-[11px] font-semibold mb-1.5"
+                    for="f_email"
+                    >Elektron pochta</label
+                  >
+                  <input
+                    id="f_email"
+                    type="email"
+                    autocomplete="email"
+                    class="field"
+                  />
+                  <p class="err">Pochta manzili noto'g'ri</p>
+                </div>
+                <div>
+                  <label
+                    class="block text-[11px] font-semibold mb-1.5"
+                    for="f_type"
+                    >Mashg'ulot turi</label
+                  >
+                  <select id="f_type" class="field">
+                    <option value="">Tanlang</option>
+                    <option>Kuch mashqlari</option>
+                    <option>Kardio</option>
+                    <option>Yoga</option>
+                    <option>Funksional trening</option>
+                    <option>Ozish dasturi</option>
+                    <option>Shaxsiy trening</option>
+                  </select>
+                </div>
+                <div>
+                  <label
+                    class="block text-[11px] font-semibold mb-1.5"
+                    for="f_plan"
+                    >Tarif</label
+                  >
+                  <select id="f_plan" class="field">
+                    <option>Boshlang'ich</option>
+                    <option selected>Standart</option>
+                    <option>Premium</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-2">
+                  <label
+                    class="block text-[11px] font-semibold mb-1.5"
+                    for="f_note"
+                    >Qo'shimcha izoh</label
+                  >
+                  <textarea
+                    id="f_note"
+                    rows="3"
+                    class="field resize-y"
+                  ></textarea>
+                </div>
+                <div class="sm:col-span-2">
+                  <button
+                    type="submit"
+                    class="w-full bg-neon hover:bg-neon-dark transition text-black font-bold text-sm py-3.5 rounded-xl"
+                  >
+                    Ariza yuborish
+                  </button>
+                </div>
+              </form>
+
+              <div id="joinOk" class="hidden text-center py-12">
+                <div
+                  class="mx-auto w-16 h-16 rounded-full bg-neon/15 text-neon grid place-items-center text-3xl"
+                >
+                  ✓
+                </div>
+                <h3 class="mt-5 text-3xl font-extrabold">Rahmat!</h3>
+                <p
+                  id="joinOkText"
+                  class="mt-3 text-sm text-ink-soft max-w-sm mx-auto"
+                ></p>
+                <button
+                  id="joinAgain"
+                  class="mt-6 border border-ink-line hover:border-neon transition text-sm font-bold px-6 py-2.5 rounded-xl"
+                >
+                  Yana ariza yuborish
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-ink-line bg-[#07090b]">
+      <div
+        class="max-w-6xl mx-auto px-5 py-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.2fr]"
+      >
+        <div>
+          <a
+            href="#bosh"
+            class="flex items-center gap-1.5 font-head font-extrabold text-xl"
+            ><svg
+              class="w-5 h-5 text-neon"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path d="M13 2 4 14h6l-1 8 9-12h-6z" /></svg
+            >FitLife</a
+          >
+          <p class="mt-4 text-xs text-ink-soft max-w-[260px] leading-relaxed">
+            Sog'lom hayot sari birinchi qadam! Kuchli tana, tiniq fikr va faol
+            hayot uchun siz bilan birgamiz.
+          </p>
+          <div class="mt-5 flex gap-2.5">
+            <a
+              href="#"
+              aria-label="Instagram"
+              class="w-8 h-8 rounded-lg border border-ink-line grid place-items-center text-neon hover:border-neon transition"
+              ><svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                viewBox="0 0 24 24"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" /></svg
+            ></a>
+            <a
+              href="#"
+              aria-label="Telegram"
+              class="w-8 h-8 rounded-lg border border-ink-line grid place-items-center text-neon hover:border-neon transition"
+              ><svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linejoin="round"
+                  d="m21 4-3 16-6-5-3 3v-5L21 4ZM9 13l12-9"
+                /></svg
+            ></a>
+            <a
+              href="#"
+              aria-label="YouTube"
+              class="w-8 h-8 rounded-lg border border-ink-line grid place-items-center text-neon hover:border-neon transition"
+              ><svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                viewBox="0 0 24 24"
+              >
+                <rect x="2.5" y="5" width="19" height="14" rx="4" />
+                <path fill="currentColor" d="m10 9 5 3-5 3z" /></svg
+            ></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold">Tezkor havolalar</h4>
+          <ul class="mt-4 space-y-2.5 text-[11px] text-ink-soft">
+            <li><a class="hover:text-white" href="#bosh">Bosh sahifa</a></li>
+            <li>
+              <a class="hover:text-white" href="#mashgulotlar">Mashg'ulotlar</a>
+            </li>
+            <li>
+              <a class="hover:text-white" href="#murabbiylar">Murabbiylar</a>
+            </li>
+            <li>
+              <a class="hover:text-white" href="#ovqatlanish">Ovqatlanish</a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold">Yo'nalishlar</h4>
+          <ul class="mt-4 space-y-2.5 text-[11px] text-ink-soft">
+            <li>
+              <a
+                class="hover:text-white"
+                href="#mashgulotlar"
+                data-filterlink="kuch"
+                >Kuch mashqlari</a
+              >
+            </li>
+            <li>
+              <a
+                class="hover:text-white"
+                href="#mashgulotlar"
+                data-filterlink="kardio"
+                >Kardio</a
+              >
+            </li>
+            <li>
+              <a
+                class="hover:text-white"
+                href="#mashgulotlar"
+                data-filterlink="yoga"
+                >Yoga</a
+              >
+            </li>
+            <li>
+              <a class="hover:text-white" href="#mashgulotlar"
+                >Shaxsiy trening</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold">Aloqa</h4>
+          <ul class="mt-4 space-y-2.5 text-[11px] text-ink-soft">
+            <li class="flex items-center gap-2">
+              <span class="text-neon">📞</span> +998 90 123 45 67
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-neon">✉️</span> salom@fitlife.uz
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-neon">🕒</span> Har kuni, 06:00–23:00
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div
+        class="border-t border-ink-line py-5 text-center text-[11px] text-ink-soft"
+      >
+        © 2026 FitLife. Barcha huquqlar himoyalangan.
+      </div>
+    </footer>
+
+    <!-- Toast -->
+    <div
+      id="toast"
+      class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-neon text-black font-bold text-sm px-5 py-3 rounded-xl shadow-2xl"
+    ></div>
+
+    <style>
+      .field {
+        width: 100%;
+        background: #0a0d10;
+        border: 1px solid #232a31;
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .field:focus {
+        border-color: #c6ff3d;
+      }
+      .err {
+        display: none;
+        color: #ff6b6b;
+        font-size: 11px;
+        margin-top: 4px;
+      }
+      .invalid .field,
+      .field.bad {
+        border-color: #ff6b6b;
+      }
+      .fbtn {
+        padding: 9px 18px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 700;
+        background: #12161b;
+        border: 1px solid #232a31;
+        transition: all 0.2s;
+      }
+      .fbtn:hover {
+        border-color: #c6ff3d;
+      }
+      .fbtn.on {
+        background: #c6ff3d;
+        color: #000;
+        border-color: #c6ff3d;
+      }
+      [data-nav].on {
+        background: #12161b;
+        color: #fff;
+      }
+    </style>
+
+    <script>
+      /* ---------- Rasmlar (Unsplash; yuklanmasa chizilgan rasm chiqadi) ---------- */
+      const U = (id) =>
+        `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=80`;
+      const IMG = {
+        hero: U("photo-1534438327276-14e5300c3a48"),
+        c_kuch: U("photo-1581009146145-b5ef050c2e1e"),
+        c_kardio: U("photo-1571019613454-1cb2f99b2d8b"),
+        c_yoga: U("photo-1544367567-0f2fcb009e0b"),
+        c_funk: U("photo-1518611012118-696072aa579a"),
+        c_ozish: U("photo-1517836357463-d25dfeac3438"),
+        c_shaxsiy: U("photo-1567013127542-490d757e51fc"),
+        t_sardor: U("photo-1583454110551-21f2fa2afe61"),
+        f_1: U("photo-1490645935967-10de6ba17061"),
+        f_2: U("photo-1512621776951-a57141f2eefd"),
+        f_3: U("photo-1546069901-ba9599a7e63c"),
+        f_4: U("photo-1498837167922-ddd27525d352"),
+      };
+
+      const EMOJI = {
+        hero: "🏋️",
+        c_kuch: "💪",
+        c_kardio: "🏃",
+        c_yoga: "🧘",
+        c_funk: "🤸",
+        c_ozish: "🔥",
+        c_shaxsiy: "🎯",
+        t_sardor: "🏅",
+        f_1: "🥣",
+        f_2: "🥗",
+        f_3: "🍲",
+        f_4: "🍓",
+      };
+
+      function fallbackSvg(key) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12161b"/><stop offset="1" stop-color="#3d5a0f"/></linearGradient></defs>
+        <rect width="800" height="600" fill="url(#g)"/>
+        <circle cx="660" cy="110" r="150" fill="#c6ff3d" opacity=".08"/>
+        <text x="400" y="360" font-size="190" text-anchor="middle">${EMOJI[key] || "💪"}</text></svg>`;
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      }
+      const setImgs = (root = document) =>
+        root.querySelectorAll("img[data-img]").forEach((i) => {
+          const k = i.dataset.img;
+          i.onerror = () => {
+            i.onerror = null;
+            i.src = fallbackSvg(k);
+          };
+          i.src = IMG[k];
+        });
+
+      /* ---------- Ma'lumotlar ---------- */
+      const HOME = [
+        {
+          n: "01",
+          t: "Kuch mashqlari",
+          d: "Mushak massasini oshirish va tanani chiniqtirish.",
+          img: "c_kuch",
+          pos: "75% 50%",
+        },
+        {
+          n: "02",
+          t: "Kardio",
+          d: "Yurak faoliyati va chidamlilikni yaxshilash.",
+          img: "c_kardio",
+          pos: "50% 20%",
+        },
+        {
+          n: "03",
+          t: "Yoga",
+          d: "Tana egiluvchanligi va ruhiy muvozanat.",
+          img: "c_yoga",
+          pos: "50% 30%",
+        },
+        {
+          n: "04",
+          t: "Funksional trening",
+          d: "Kundalik harakatlar uchun kuch va tezlik.",
+          img: "c_funk",
+          pos: "50% 30%",
+        },
+      ];
+      const CLASSES = [
+        {
+          t: "Kuch mashqlari",
+          cat: "kuch",
+          lvl: "Yuqori",
+          min: 60,
+          d: "Mushak massasini oshirish va tanani chiniqtirish.",
+          img: "c_kuch",
+          long: "Erkin og'irliklar va trenajyorlar yordamida butun tana mushaklarini rivojlantiruvchi mashg'ulot. Har bir mashq to'g'ri texnika va bosqichma-bosqich yuklama oshirish asosida olib boriladi.",
+          benefits: [
+            "Mushak massasi ortadi",
+            "Suyaklar va bo'g'imlar mustahkamlanadi",
+            "Metabolizm tezlashadi",
+          ],
+          schedule: "Du, Chor, Ju — 18:00",
+          trainer: "Aziz Karimov",
+        },
+        {
+          t: "Kardio",
+          cat: "kardio",
+          lvl: "O'rta",
+          min: 45,
+          d: "Yurak faoliyati va chidamlilikni yaxshilash.",
+          img: "c_kardio",
+          long: "Yugurish yo'lakchasi, velotrenajyor va intervalli mashqlar orqali yurak-qon tomir tizimini mustahkamlaydigan dastur.",
+          benefits: [
+            "Chidamlilik oshadi",
+            "Yurak faoliyati yaxshilanadi",
+            "Ko'p kaloriya sarflanadi",
+          ],
+          schedule: "Se, Pay, Sha — 07:30",
+          trainer: "Sardor Qodirov",
+        },
+        {
+          t: "Yoga",
+          cat: "yoga",
+          lvl: "Yengil",
+          min: 50,
+          d: "Tana egiluvchanligi va ruhiy muvozanat.",
+          img: "c_yoga",
+          long: "Nafas, cho'zilish va muvozanat mashqlari uyg'unlashgan mashg'ulot. Boshlovchilar uchun ham mos.",
+          benefits: [
+            "Egiluvchanlik oshadi",
+            "Stress kamayadi",
+            "Qomat to'g'rilanadi",
+          ],
+          schedule: "Du, Pay — 19:30",
+          trainer: "Malika Rahimova",
+        },
+        {
+          t: "Funksional trening",
+          cat: "kuch",
+          lvl: "O'rta",
+          min: 55,
+          d: "Kundalik harakatlar uchun kuch va tezlik.",
+          img: "c_funk",
+          long: "Tana vazni, kettlebell va elastik lentalar bilan bajariladigan, kundalik hayotdagi harakatlarga tayyorlovchi mashqlar.",
+          benefits: [
+            "Koordinatsiya yaxshilanadi",
+            "Kuch va tezlik ortadi",
+            "Jarohat xavfi kamayadi",
+          ],
+          schedule: "Se, Ju — 18:30",
+          trainer: "Jasur Aliyev",
+        },
+        {
+          t: "Ozish dasturi",
+          cat: "kardio",
+          lvl: "O'rta",
+          min: 50,
+          d: "Samarali mashqlar orqali faol hayot tarzi.",
+          img: "c_ozish",
+          long: "Kardio va kuch mashqlarini birlashtirgan, ovqatlanish bo'yicha tavsiyalar bilan to'ldirilgan dastur.",
+          benefits: ["Yog' kamayadi", "Energiya ortadi", "Barqaror natija"],
+          schedule: "Har kuni — 08:00 / 19:00",
+          trainer: "Sardor Qodirov",
+        },
+        {
+          t: "Shaxsiy trening",
+          cat: "kuch",
+          lvl: "Moslashuvchan",
+          min: 60,
+          d: "Maqsadingizga mos individual mashg'ulot.",
+          img: "c_shaxsiy",
+          long: "Murabbiy bilan yakkama-yakka, maqsad va imkoniyatlaringizga moslab tuzilgan shaxsiy reja.",
+          benefits: ["Individual dastur", "Doimiy nazorat", "Tezroq natija"],
+          schedule: "Sizga qulay vaqtda",
+          trainer: "Jasur Aliyev",
+        },
+      ];
+      const TRAINERS = [
+        {
+          name: "Aziz Karimov",
+          role: "Kuch mashqlari",
+          yil: 8,
+          img: "c_kardio",
+          pos: "50% 20%",
+        },
+        {
+          name: "Malika Rahimova",
+          role: "Yoga va cho'zilish",
+          yil: 6,
+          img: "c_yoga",
+          pos: "50% 25%",
+        },
+        {
+          name: "Sardor Qodirov",
+          role: "Kardio",
+          yil: 7,
+          img: "t_sardor",
+          pos: "50% 30%",
+        },
+        {
+          name: "Jasur Aliyev",
+          role: "Shaxsiy trening",
+          yil: 9,
+          img: "c_funk",
+          pos: "50% 30%",
+        },
+      ];
+      const MEALS = [
+        {
+          tag: "Quvvatli kun boshlanishi",
+          t: "Nonushta",
+          d: "Tuxum, suli, rezavorlar",
+          img: "f_1",
+        },
+        {
+          tag: "Muvozanatli asosiy taom",
+          t: "Tushlik",
+          d: "Tovuq, guruch, sabzavot",
+          img: "f_2",
+        },
+        {
+          tag: "Yengil va oqsilga boy",
+          t: "Kechki ovqat",
+          d: "Baliq, ko'katlar, avokado",
+          img: "f_3",
+        },
+        {
+          tag: "Sog'lom quvvat manbai",
+          t: "Yengil tamaddi",
+          d: "Yong'oq, meva, yogurt",
+          img: "f_4",
+        },
+      ];
+      const PLANS = [
+        {
+          t: "Boshlang'ich",
+          p: "299 000",
+          f: [
+            "Sport zaliga kirish",
+            "Asosiy dasturlar",
+            "Shkafdan foydalanish",
+          ],
+        },
+        {
+          t: "Standart",
+          p: "499 000",
+          hot: true,
+          f: [
+            "Barcha imkoniyatlar",
+            "Guruh mashg'ulotlari",
+            "Oyiga 1 ta tahlil",
+          ],
+        },
+        {
+          t: "Premium",
+          p: "899 000",
+          f: [
+            "Shaxsiy murabbiy",
+            "Ovqatlanish rejasi",
+            "Doimiy natija nazorati",
+          ],
+        },
+      ];
+
+      /* ---------- Render ---------- */
+      const arrow =
+        '<svg class="w-3 h-3 inline -mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></svg>';
+
+      document.getElementById("homeCards").innerHTML = HOME.map(
+        (c) => `
+      <a href="#mashgulotlar" data-filterlink="${c.t.toLowerCase().startsWith("kuch") ? "kuch" : c.t === "Kardio" ? "kardio" : c.t === "Yoga" ? "yoga" : "all"}"
+         class="group relative block rounded-2xl overflow-hidden border border-ink-line aspect-[2/3] card-hover">
+        <img data-img="${c.img}" alt="${c.t}" style="object-position:${c.pos}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-transparent"></div>
+        <div class="absolute bottom-0 p-4">
+          <p class="text-[10px] font-bold text-neon">${c.n}</p>
+          <h3 class="mt-1 font-head font-bold text-[15px] leading-tight">${c.t}</h3>
+          <p class="mt-1 text-[10px] text-white/60 leading-snug">${c.d}</p>
+          <p class="mt-2 text-[11px] font-bold">Batafsil →</p>
+        </div>
+      </a>`,
+      ).join("");
+
+      function renderClasses(filter) {
+        const list = CLASSES.map((c, i) => ({ ...c, i })).filter(
+          (c) => filter === "all" || c.cat === filter,
+        );
+        document.getElementById("classGrid").innerHTML = list
+          .map(
+            (c) => `
+    <article class="bg-ink-card border border-ink-line rounded-2xl overflow-hidden card-hover">
+      <div class="aspect-[16/10] overflow-hidden"><img data-img="${c.img}" alt="${c.t}" class="w-full h-full object-cover hover:scale-105 transition duration-500" /></div>
+      <div class="p-5">
+        <div class="flex items-center justify-between">
+          <span class="bg-neon text-black text-[10px] font-bold px-2 py-0.5 rounded">${c.lvl}</span>
+          <span class="text-[11px] text-ink-soft">🕒 ${c.min} daqiqa</span>
+        </div>
+        <h3 class="mt-3 font-head font-bold text-lg">${c.t}</h3>
+        <p class="mt-1.5 text-xs text-ink-soft leading-relaxed min-h-[34px]">${c.d}</p>
+        <button data-detail="${c.i}" class="mt-4 border border-neon/70 text-neon hover:bg-neon hover:text-black transition text-xs font-bold px-4 py-2 rounded-lg">Batafsil ${arrow}</button>
+      </div>
+    </article>`,
+          )
+          .join("");
+        setImgs(document.getElementById("classGrid"));
+        document
+          .querySelectorAll("#filters .fbtn")
+          .forEach((b) =>
+            b.classList.toggle("on", b.dataset.filter === filter),
+          );
+      }
+      document
+        .querySelectorAll("#filters .fbtn")
+        .forEach((b) =>
+          b.addEventListener("click", () => renderClasses(b.dataset.filter)),
+        );
+
+      document.getElementById("trainerGrid").innerHTML = TRAINERS.map(
+        (t) => `
+      <article class="bg-ink-card border border-ink-line rounded-2xl overflow-hidden card-hover">
+        <div class="aspect-[4/4.2] overflow-hidden"><img data-img="${t.img}" alt="${t.name}" style="object-position:${t.pos}" class="w-full h-full object-cover hover:scale-105 transition duration-500" /></div>
+        <div class="p-5">
+          <p class="text-[10px] font-bold tracking-[.1em] uppercase text-neon">${t.role}</p>
+          <h3 class="mt-2 font-head font-bold text-lg">${t.name}</h3>
+          <p class="mt-1 text-[11px] text-ink-soft">🏅 ${t.yil} yil tajriba</p>
+          <p class="mt-3 text-[11px] text-ink-soft leading-relaxed">To'g'ri texnika va barqaror natija uchun individual yondashuv.</p>
+          <button data-join data-note="${t.name} bilan bog'lanmoqchiman" class="mt-4 w-full border border-neon/70 text-neon hover:bg-neon hover:text-black transition text-xs font-bold py-2.5 rounded-lg">Bog'lanish</button>
+        </div>
+      </article>`,
+      ).join("");
+
+      document.getElementById("mealGrid").innerHTML = MEALS.map(
+        (m) => `
+      <article class="bg-ink-card border border-ink-line rounded-2xl overflow-hidden card-hover">
+        <div class="aspect-[4/3] overflow-hidden"><img data-img="${m.img}" alt="${m.t}" class="w-full h-full object-cover hover:scale-105 transition duration-500" /></div>
+        <div class="p-4">
+          <p class="text-[9px] font-bold tracking-[.08em] uppercase text-neon">${m.tag}</p>
+          <h3 class="mt-2 font-head font-bold text-base">${m.t}</h3>
+          <p class="mt-1 text-[11px] text-ink-soft">${m.d}</p>
+        </div>
+      </article>`,
+      ).join("");
+
+      document.getElementById("planGrid").innerHTML = PLANS.map(
+        (p) => `
+      <div class="relative bg-ink-card rounded-2xl p-7 ${p.hot ? "border-2 border-neon md:py-9 shadow-[0_0_40px_-12px_rgba(198,255,61,.35)]" : "border border-ink-line"}">
+        ${p.hot ? '<span class="absolute top-3 right-3 bg-neon text-black text-[9px] font-bold px-2.5 py-1 rounded-full">Eng ommabop</span>' : ""}
+        <h3 class="font-head font-bold text-xl">${p.t}</h3>
+        <p class="mt-4"><span class="font-head font-extrabold text-3xl">${p.p}</span> <span class="text-[10px] text-ink-soft">so'm / oy</span></p>
+        <ul class="mt-5 text-xs text-white/80 divide-y divide-ink-line">
+          ${p.f.map((x) => `<li class="py-2.5 flex items-center gap-2"><span class="text-neon">✓</span>${x}</li>`).join("")}
+        </ul>
+        <button data-join data-plan="${p.t}" class="mt-6 w-full font-bold text-sm py-3 rounded-xl transition ${p.hot ? "bg-neon text-black hover:bg-neon-dark" : "border border-neon/70 text-neon hover:bg-neon hover:text-black"}">Tarifni tanlash</button>
+      </div>`,
+      ).join("");
+      /* ---------- Modal ---------- */
+      const modal = document.getElementById("classModal");
+      function openModal(i) {
+        const c = CLASSES[i];
+        if (!c) return;
+        const img = document.getElementById("cm_img");
+        img.onerror = () => {
+          img.onerror = null;
+          img.src = fallbackSvg(c.img);
+        };
+        img.src = IMG[c.img];
+        img.alt = c.t;
+        document.getElementById("cm_lvl").textContent = c.lvl;
+        document.getElementById("cm_min").textContent =
+          "🕒 " + c.min + " daqiqa";
+        document.getElementById("cm_title").textContent = c.t;
+        document.getElementById("cm_desc").textContent = c.long;
+        document.getElementById("cm_benefits").innerHTML = c.benefits
+          .map(
+            (b) =>
+              `<li class="flex items-start gap-2"><span class="text-neon">✓</span>${b}</li>`,
+          )
+          .join("");
+        document.getElementById("cm_schedule").textContent = "📅 " + c.schedule;
+        document.getElementById("cm_trainer").textContent = "🏅 " + c.trainer;
+        document.getElementById("cm_join").dataset.type = c.t;
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+        document.getElementById("cmClose").focus();
+      }
+      function closeModal() {
+        modal.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      document.getElementById("cmClose").addEventListener("click", closeModal);
+      document.getElementById("cmCancel").addEventListener("click", closeModal);
+      document
+        .getElementById("cmBackdrop")
+        .addEventListener("click", closeModal);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal();
+      });
+
+      /* ---------- Router ---------- */
+      const PAGES = [
+        "bosh",
+        "mashgulotlar",
+        "murabbiylar",
+        "ovqatlanish",
+        "haqida",
+      ];
+      let pendingFilter = null;
+
+      function show(page) {
+        PAGES.forEach((p) =>
+          document
+            .getElementById("page-" + p)
+            .classList.toggle("active", p === page),
+        );
+        document
+          .querySelectorAll("[data-nav]")
+          .forEach((a) => a.classList.toggle("on", a.dataset.nav === page));
+        document.getElementById("mobileMenu").classList.add("hidden");
+        document.title =
+          "FitLife — " +
+          {
+            bosh: "Bosh sahifa",
+            mashgulotlar: "Mashg'ulotlar",
+            murabbiylar: "Murabbiylar",
+            ovqatlanish: "Ovqatlanish",
+            haqida: "Biz haqimizda",
+          }[page];
+      }
+      function route() {
+        const h = (location.hash || "#bosh").slice(1);
+        if (h === "royxat") {
+          show("haqida");
+          setTimeout(() => {
+            document
+              .getElementById("royxat")
+              .scrollIntoView({ behavior: "smooth", block: "center" });
+            if (
+              !document.getElementById("joinForm").classList.contains("hidden")
+            )
+              document.getElementById("f_name").focus({ preventScroll: true });
+          }, 60);
+          return;
+        }
+        const page = PAGES.includes(h) ? h : "bosh";
+        show(page);
+        if (page === "mashgulotlar") {
+          renderClasses(pendingFilter || "all");
+          pendingFilter = null;
+        }
+        window.scrollTo({ top: 0 });
+      }
+      window.addEventListener("hashchange", route);
+
+      document.addEventListener("click", (e) => {
+        const d = e.target.closest("[data-detail]");
+        if (d) {
+          openModal(+d.dataset.detail);
+          return;
+        }
+        const fl = e.target.closest("[data-filterlink]");
+        if (fl) {
+          pendingFilter = fl.dataset.filterlink;
+          if (location.hash === "#mashgulotlar") {
+            renderClasses(pendingFilter);
+            pendingFilter = null;
+            window.scrollTo({ top: 0 });
+            e.preventDefault();
+          }
+        }
+        const j = e.target.closest("[data-join]");
+        if (j) {
+          closeModal(); 
+          if (j.dataset.type)
+            document.getElementById("f_type").value = j.dataset.type;
+          if (j.dataset.type)
+            document.getElementById("f_type").value = j.dataset.type;
+          if (j.dataset.plan)
+            document.getElementById("f_plan").value = j.dataset.plan;
+          if (j.dataset.note)
+            document.getElementById("f_note").value = j.dataset.note;
+          resetForm();
+          if (location.hash === "#royxat") route();
+          else location.hash = "#royxat";
+        }
+        if (
+          e.target.closest('a[href="#royxat"]') &&
+          location.hash === "#royxat"
+        ) {
+          e.preventDefault();
+          route();
+        }
+      });
+      document
+        .getElementById("menuBtn")
+        .addEventListener("click", () =>
+          document.getElementById("mobileMenu").classList.toggle("hidden"),
+        );
+
+      /* ---------- Akkordeon ---------- */
+      document.querySelectorAll(".acc-head").forEach((h) =>
+        h.addEventListener("click", () => {
+          const acc = h.parentElement,
+            was = acc.classList.contains("open");
+          document
+            .querySelectorAll(".acc")
+            .forEach((a) => a.classList.remove("open"));
+          if (!was) acc.classList.add("open");
+        }),
+      );
+
+      /* ---------- Suv kalkulyatori ---------- */
+      function calc() {
+        const kg = parseFloat(document.getElementById("kg").value);
+        const res = document.getElementById("calcRes");
+        res.classList.remove("hidden");
+        if (!kg || kg < 20 || kg > 300) {
+          res.innerHTML = "Iltimos, vazningizni to'g'ri kiriting (20–300 kg).";
+          return;
+        }
+        const l = kg * 0.033,
+          glasses = Math.round(l / 0.25);
+        res.innerHTML = `Kuniga taxminan <b class="text-neon text-lg">${l.toFixed(1).replace(".", ",")} litr</b> suv ichish tavsiya etiladi (~${glasses} stakan).`;
+      }
+      document.getElementById("calcBtn").addEventListener("click", calc);
+      document.getElementById("kg").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") calc();
+      });
+
+      /* ---------- A'zo bo'lish formasi ---------- */
+      const form = document.getElementById("joinForm"),
+        ok = document.getElementById("joinOk");
+      function resetForm() {
+        form.classList.remove("hidden");
+        ok.classList.add("hidden");
+      }
+      function toast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.remove("hidden");
+        clearTimeout(toast.t);
+        toast.t = setTimeout(() => t.classList.add("hidden"), 3200);
+      }
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("f_name"),
+          phone = document.getElementById("f_phone"),
+          email = document.getElementById("f_email");
+        const checks = [
+          [name, name.value.trim().length >= 2],
+          [phone, phone.value.replace(/\D/g, "").length >= 9],
+          [
+            email,
+            !email.value.trim() || /^\S+@\S+\.\S+$/.test(email.value.trim()),
+          ],
+        ];
+        let good = true;
+        checks.forEach(([el, valid]) => {
+          el.classList.toggle("bad", !valid);
+          el.nextElementSibling.style.display = valid ? "none" : "block";
+          if (!valid) good = false;
+        });
+        if (!good) return;
+
+        const data = {
+          name: name.value.trim(),
+          phone: phone.value.trim(),
+          email: email.value.trim(),
+          type: document.getElementById("f_type").value,
+          plan: document.getElementById("f_plan").value,
+          note: document.getElementById("f_note").value.trim(),
+          date: new Date().toISOString(),
+        };
+        try {
+          const all = JSON.parse(
+            localStorage.getItem("fitlife_arizalar") || "[]",
+          );
+          all.push(data);
+          localStorage.setItem("fitlife_arizalar", JSON.stringify(all));
+        } catch (_) {}
+
+        document.getElementById("joinOkText").textContent =
+          `${data.name}, arizangiz qabul qilindi! "${data.plan}" tarifi bo'yicha maslahatchimiz tez orada ${data.phone} raqami orqali bog'lanadi.`;
+        form.classList.add("hidden");
+        ok.classList.remove("hidden");
+        form.reset();
+        document.getElementById("f_plan").value = "Standart";
+        toast("Ariza yuborildi ✓");
+      });
+      document.getElementById("joinAgain").addEventListener("click", () => {
+        resetForm();
+        document.getElementById("f_name").focus();
+      });
+
+      /* ---------- Boshlash ---------- */
+      setImgs();
+      renderClasses("all");
+      route();
+    </script>
+  </body>
+</html>
